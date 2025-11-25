@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "503599198089",
+    "project_id": "local-guide-b8ada",
+    "storage_bucket": "local-guide-b8ada.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:503599198089:android:d72939bbbe573e409dfb58",
+        "android_client_info": {
+          "package_name": "com.example.smart_local_guide"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCxfFIWcYqMaHa8hCthIbVkfgJY7xQW8ec"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

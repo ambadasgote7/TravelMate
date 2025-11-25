@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="smart_local_guide">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>smart_local_guide</title>
+  <link rel="manifest" href="manifest.json">
+
+  <meta name="flutter-web-renderer" content="canvaskit">
+
+  <!-- Brevo Email SDK -->
+  <script src="https://unpkg.com/@brevo/brevo-js@latest/dist/brevo.min.js"></script>
+
+  <!-- Firebase Modular SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-analytics.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
+    import { getStorage } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-storage.js";
+    import { getFunctions, connectFunctionsEmulator } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-functions.js";
+
+    // Load config from external file
+    const firebaseConfig = window.__FIREBASE_CONFIG__;
+
+    if (!firebaseConfig) {
+      console.error("FATAL: firebase_config.js did NOT load. Cannot initialize Firebase.");
+    }
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+
+    // Initialize Analytics only when measurementId exists
+    if (firebaseConfig.measurementId) {
+      try {
+        getAnalytics(app);
+      } catch (err) {
+        console.warn("Analytics init failed:", err);
+      }
+    }
+
+    // Initialize Firebase services
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const storage = getStorage(app);
+    const functions = getFunctions(app);
+
+    // Emulator - only for local development
+    if (location.hostname === "localhost") {
+      connectFunctionsEmulator(functions, "localhost", 5001);
+    }
+
+    // Expose for debugging (optional)
+    window.firebaseApp = app;
+    window.firebaseAuth = auth;
+    window.firebaseDb = db;
+    window.firebaseStorage = storage;
+    window.firebaseFunctions = functions;
+  </script>
+
+  <!-- Load Firebase config BEFORE the module script above -->
+  <script src="firebase_config.js"></script>
+
+</head>
+
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

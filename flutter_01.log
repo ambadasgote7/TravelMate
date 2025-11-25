@@ -1,0 +1,83 @@
+Flutter crash report.
+Please report a bug at https://github.com/flutter/flutter/issues.
+
+## command
+
+flutter run -d chrome
+
+## exception
+
+FileSystemException: FileSystemException: readInto failed, path = 'C:\Users\ambad\OneDrive\Desktop\smart_local_guide\build\83ac0d8f3f37d10151581810e416e21d\gen_localizations.stamp' (OS Error: The cloud file provider is not running.
+, errno = 362)
+
+```
+#0      _RandomAccessFile.readIntoSync (dart:io/file_impl.dart:947:7)
+#1      _File.readAsBytesSync (dart:io/file_impl.dart:682:35)
+#2      _File.readAsStringSync (dart:io/file_impl.dart:718:18)
+#3      ForwardingFile.readAsStringSync (package:file/src/forwarding/forwarding_file.dart:99:16)
+#4      ErrorHandlingFile.readAsStringSync.<anonymous closure> (package:flutter_tools/src/base/error_handling_io.dart:212:22)
+#5      _runSync (package:flutter_tools/src/base/error_handling_io.dart:550:14)
+#6      ErrorHandlingFile.readAsStringSync (package:flutter_tools/src/base/error_handling_io.dart:211:12)
+#7      new Node (package:flutter_tools/src/build_system/build_system.dart:1018:36)
+#8      Target._toNode (package:flutter_tools/src/build_system/build_system.dart:163:12)
+#9      Target._toNode (package:flutter_tools/src/build_system/build_system.dart:167:63)
+#10     FlutterBuildSystem.buildIncremental (package:flutter_tools/src/build_system/build_system.dart:701:30)
+#11     ResidentRunner.runSourceGenerators (package:flutter_tools/src/resident_runner.dart:1212:44)
+#12     ResidentWebRunner.run.<anonymous closure> (package:flutter_tools/src/isolated/resident_web_runner.dart:328:17)
+<asynchronous suspension>
+#13     asyncGuard.<anonymous closure> (package:flutter_tools/src/base/async_guard.dart:109:26)
+<asynchronous suspension>
+```
+
+## flutter doctor
+
+```
+[32m[✓][39m Flutter (Channel stable, 3.29.2, on Microsoft Windows [Version 10.0.22631.5039], locale en-IN) [237ms]
+    [32m•[39m Flutter version 3.29.2 on channel stable at C:\Users\ambad\OneDrive\Desktop\flutter
+    [32m•[39m Upstream repository https://github.com/flutter/flutter.git
+    [32m•[39m Framework revision c236373904 (9 days ago), 2025-03-13 16:17:06 -0400
+    [32m•[39m Engine revision 18b71d647a
+    [32m•[39m Dart version 3.7.2
+    [32m•[39m DevTools version 2.42.3
+
+[32m[✓][39m Windows Version (11 Home Single Language 64-bit, 23H2, 2009) [2.6s]
+
+[33m[!][39m Android toolchain - develop for Android devices (Android SDK version 35.0.0) [162ms]
+    [32m•[39m Android SDK at C:\Users\ambad\AppData\Local\Android\sdk
+    [31m✗[39m cmdline-tools component is missing
+      Run `path/to/sdkmanager --install "cmdline-tools;latest"`
+      See https://developer.android.com/studio/command-line for more details.
+    [31m✗[39m Android license status unknown.
+      Run `flutter doctor --android-licenses` to accept the SDK licenses.
+      See https://flutter.dev/to/windows-android-setup for more details.
+
+[32m[✓][39m Chrome - develop for the web [8ms]
+    [32m•[39m Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe
+
+[31m[✗][39m Visual Studio - develop Windows apps [8ms]
+    [31m✗[39m Visual Studio not installed; this is necessary to develop Windows apps.
+      Download at https://visualstudio.microsoft.com/downloads/.
+      Please install the "Desktop development with C++" workload, including all of its default components
+
+[32m[✓][39m Android Studio (version 2024.1) [6ms]
+    [32m•[39m Android Studio at C:\Program Files\Android\Android Studio
+    [32m•[39m Flutter plugin can be installed from:
+      🔨 https://plugins.jetbrains.com/plugin/9212-flutter
+    [32m•[39m Dart plugin can be installed from:
+      🔨 https://plugins.jetbrains.com/plugin/6351-dart
+    [32m•[39m Java version OpenJDK Runtime Environment (build 17.0.11+0--11852314)
+
+[32m[✓][39m VS Code (version 1.98.2) [4ms]
+    [32m•[39m VS Code at C:\Users\ambad\AppData\Local\Programs\Microsoft VS Code
+    [32m•[39m Flutter extension version 3.106.0
+
+[32m[✓][39m Connected device (3 available) [165ms]
+    [32m•[39m Windows (desktop) • windows • windows-x64    • Microsoft Windows [Version 10.0.22631.5039]
+    [32m•[39m Chrome (web)      • chrome  • web-javascript • Google Chrome 134.0.6998.118
+    [32m•[39m Edge (web)        • edge    • web-javascript • Microsoft Edge 134.0.3124.72
+
+[32m[✓][39m Network resources [549ms]
+    [32m•[39m All expected network resources are available.
+
+[33m![39m Doctor found issues in 2 categories.
+```

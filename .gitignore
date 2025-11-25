@@ -1,0 +1,30 @@
+﻿# Flutter
+.dart_tool/
+.packages
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Flutter Web / generated
+/web/version.json
+/web/manifest.json
+web/firebase_config.js
+firebase_config.js
+
+# Node / JS
+node_modules/
+dist/
+.out/
+.cache/
+
+# Env / secrets
+.env
+.env.*
+.env.local
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
